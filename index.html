@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Pro Studio</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pink: {
+                            350: '#f472b6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & fine tuning */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#ebf3fa] text-[#1e293b] p-4 font-sans selection:bg-pink-500 selection:text-white flex flex-col items-center relative overflow-x-hidden">
+    
+    <!-- Background sparkles assets for decorative touch -->
+    <div class="absolute top-20 -left-10 opacity-[0.2] scale-[4] rotate-12 pointer-events-none text-blue-900/10">
+        <i data-lucide="sparkles" class="w-20 h-20"></i>
+    </div>
+    <div class="absolute bottom-40 -right-10 opacity-[0.2] scale-[5] -rotate-12 pointer-events-none text-blue-900/10">
+        <i data-lucide="rocket" class="w-20 h-20"></i>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-lg flex flex-col flex-1 relative z-10 animate-fade-in" id="app-container">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between py-4 shrink-0">
+            <h1 class="text-xl font-black tracking-tight italic text-pink-600 font-display">
+                BANNER PRO
+            </h1>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm">
+                <i data-lucide="award" class="w-3 h-3 text-amber-500"></i>
+                <span class="text-[10px] font-black text-slate-600 uppercase tracking-widest">PRO UNLOCKED</span>
+            </div>
+        </header>
+
+        <!-- Main Flow -->
+        <main class="flex-1 flex flex-col py-4 justify-center" id="main-content">
+            
+            <!-- DETAILS STEP -->
+            <section id="step-3" class="space-y-6 animate-fade-in">
+                <!-- HIGHLY HIGHLIGHTED TUTORIAL CARD AT THE VERY TOP -->
+                <div class="relative group max-w-sm mx-auto w-full">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-pink-500 rounded-[2rem] blur opacity-35 hover:opacity-60 transition duration-1000 animate-pulse"></div>
+                    <a 
+                        href="https://drive.google.com/drive/folders/1pXRUpwH8mKnxhu3w8QTuVC8_QBdjKd1E"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="relative block p-4 bg-blue-50 border border-blue-200 hover:border-pink-350 rounded-3xl transition-all duration-300"
+                    >
+                        <div class="flex items-center gap-3">
+                            <div class="relative flex-shrink-0">
+                                <div class="relative w-10 h-10 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="video" class="w-5 h-5 animate-pulse"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 text-left">
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="px-2 py-0.5 rounded-full bg-blue-100 border border-blue-200 text-[7.5px] font-black text-blue-700 uppercase tracking-wider">
+                                        Comece Por Aqui 🎥
+                                    </span>
+                                    <span class="text-[9px] text-pink-600 animate-pulse font-black uppercase">Vídeo Explicativo!</span>
+                                </div>
+                                <h3 class="text-xs font-black uppercase tracking-wider text-blue-950 leading-tight">Vídeo Tutorial Passo a Passo</h3>
+                                <p class="text-[9.5px] text-blue-800 font-medium leading-none mt-1">Aprenda a faturar mais em 1 minuto!</p>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-blue-100 text-blue-600 hover:text-blue-800 transition-colors flex-shrink-0">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="text-center space-y-1">
+                    <h2 class="text-xl font-black text-pink-600 uppercase tracking-widest leading-none font-display text-center">CRIE SEU BANNER</h2>
+                    <p class="text-[11px] text-slate-600 font-medium select-none text-center">Personalize o texto principal e preencha as informações do produto abaixo</p>
+                </div>
+
+                <div class="space-y-4 max-h-[460px] overflow-y-auto px-1 scrollbar-thin scrollbar-thumb-slate-300">
+                    <!-- INPUTS DE TEXTO PRINCIPAL -->
+                    <div class="bg-slate-100 p-3 rounded-2xl border border-slate-200">
+                        <div class="space-y-1.5 group">
+                            <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 group-focus-within:text-pink-600 transition-colors uppercase tracking-[0.2em]">
+                                <i data-lucide="sparkles" class="w-3 h-3 text-pink-500 animate-pulse"></i> Texto Principal
+                            </label>
+                            <input 
+                                type="text" 
+                                id="input-texto-principal" 
+                                placeholder="Ex: OFERTA RELÂMPAGO, SUPER QUEIMA"
+                                class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs placeholder-slate-400 uppercase"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Estabelecimento -->
+                    <div class="space-y-1.5 group">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 group-focus-within:text-pink-600 transition-colors uppercase tracking-[0.2em]">
+                            <i data-lucide="store" class="w-3 h-3"></i> Estabelecimento
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-tipo" 
+                            placeholder="Ex: Super Baratão"
+                            class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs placeholder-slate-400"
+                        >
+                    </div>
+
+                    <!-- Produto -->
+                    <div class="space-y-1.5 group">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 group-focus-within:text-pink-600 transition-colors uppercase tracking-[0.2em]">
+                            <i data-lucide="tag" class="w-3 h-3"></i> Produto
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-produto" 
+                            placeholder="Ex: Arroz Tio João 5kg"
+                            class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs placeholder-slate-400"
+                        >
+                    </div>
+
+                    <!-- Oferta -->
+                    <div class="space-y-1.5 group">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 group-focus-within:text-pink-600 transition-colors uppercase tracking-[0.2em]">
+                            <i data-lucide="wallet" class="w-3 h-3"></i> Oferta
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-oferta" 
+                            placeholder="Ex: Apenas R$ 24,90"
+                            class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs placeholder-slate-400"
+                        >
+                    </div>
+
+                    <!-- Sugestão / Texto Extra -->
+                    <div class="space-y-1 pt-1">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-500"></i> Sugestão / Texto Extra
+                        </label>
+                        <textarea 
+                            id="input-extra" 
+                            placeholder="Ex: Válido até 15/04 • Leve 2 pague 1"
+                            class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs min-h-[80px] resize-none"
+                        ></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- WhatsApp -->
+                        <div class="space-y-1.5 group">
+                            <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 group-focus-within:text-pink-600 transition-colors uppercase tracking-[0.2em]">
+                                <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp
+                            </label>
+                            <input 
+                                type="text" 
+                                id="input-whatsapp" 
+                                placeholder="Ex: (88) 99999-9999"
+                                class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs placeholder-slate-400"
+                            >
+                        </div>
+                        
+                        <!-- Instagram -->
+                        <div class="space-y-1.5 group">
+                            <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 group-focus-within:text-pink-600 transition-colors uppercase tracking-[0.2em]">
+                                <i data-lucide="instagram" class="w-3 h-3"></i> Instagram
+                            </label>
+                            <input 
+                                type="text" 
+                                id="input-instagram" 
+                                placeholder="Ex: @seunome"
+                                class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs placeholder-slate-400"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Formato -->
+                    <div class="space-y-1 pt-1">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                            <i data-lucide="smartphone" class="w-3 h-3 text-blue-500"></i> Formato da Arte
+                        </label>
+                        <select 
+                            id="input-formato"
+                            class="w-full bg-[#f1f5f9] border border-[#cbd5e1] rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all font-bold text-slate-800 text-xs appearance-none cursor-pointer"
+                        >
+                            <option value="9:16 (Stories)">9:16 - Stories</option>
+                            <option value="1:1">1:1 - Quadrado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button 
+                        onclick="gerarPrompt()" 
+                        class="w-full py-5 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-black font-black rounded-3xl flex items-center justify-center gap-2 text-xs uppercase tracking-widest shadow-xl shadow-pink-500/20 cursor-pointer transition-all active:scale-[0.98] font-display font-medium"
+                    >
+                        <i data-lucide="rocket" class="w-4 h-4 text-black animate-pulse"></i> Gerar Prompt Agora
+                    </button>
+                </div>
+            </section>
+
+            <!-- RESULT STEP -->
+            <section id="step-4" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/85 space-y-4 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-pink-600"></i>
+                            <h2 class="text-xl font-black uppercase text-pink-600 italic tracking-tighter font-display">PRONTO!</h2>
+                        </div>
+                        <div class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[8px] font-black uppercase tracking-widest text-[#64748b]">
+                            Prompt Gerado
+                        </div>
+                    </div>
+                    
+                    <textarea 
+                        id="prompt-result" 
+                        class="w-full h-[320px] bg-slate-50 border border-slate-300 rounded-2xl p-4 text-[10px] font-mono text-slate-800 outline-none focus:border-pink-500/30 resize-none leading-relaxed transition-all shadow-inner"
+                    ></textarea>
+                    
+                    <p class="text-[8px] text-center text-slate-500 font-bold uppercase tracking-widest">
+                        Pode editar o texto acima se precisar
+                    </p>
+
+                    <div class="flex flex-col gap-2">
+                        <!-- Copy prompt button -->
+                        <button 
+                            id="copy-btn"
+                            onclick="copiarParaClipped()"
+                            class="w-full py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-[12px] uppercase tracking-tighter transition-all shadow-xl shadow-black/5 bg-slate-900 hover:bg-slate-800 text-white cursor-pointer"
+                        >
+                            <i data-lucide="copy" class="w-5 h-5 text-pink-500"></i>
+                            <span id="copy-btn-text">Copiar para a IA</span>
+                        </button>
+
+                        <!-- Google Flow Beta Direct Button -->
+                        <button 
+                            onclick="handleOpenFlowApp()"
+                            class="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-black font-black text-[12px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-pink-500/10 hover:scale-[1.01] transition-all cursor-pointer"
+                        >
+                            <i data-lucide="smartphone" class="w-5 h-5 animate-pulse text-black"></i>
+                            Direcionar ao Google Flow Beta
+                        </button>
+                        
+                        <!-- AI Tool Links layout matching the React dashboard -->
+                        <div class="grid grid-cols-3 gap-2 mt-2">
+                            <a href="https://labs.google/fx/tools/image-fx" target="_blank" rel="noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-pink-50 border border-pink-200 text-pink-600 hover:bg-pink-100/50 transition-all text-center group cursor-pointer">
+                                <i data-lucide="sparkles" class="w-4 h-4 mb-2 text-pink-500 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest leading-none">Google ImageFX</span>
+                            </a>
+                            <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-100/50 transition-all text-center group cursor-pointer">
+                                <i data-lucide="external-link" class="w-4 h-4 mb-2 text-blue-500 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest leading-none">Google Flow</span>
+                            </a>
+                            <a href="https://chatgpt.com/?model=gpt-4o" target="_blank" rel="noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 hover:bg-emerald-100/50 transition-all text-center group cursor-pointer">
+                                <i data-lucide="external-link" class="w-4 h-4 mb-2 text-emerald-500 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest leading-none">ChatGPT</span>
+                            </a>
+                        </div>
+
+                        <button 
+                            onclick="limparForm()"
+                            class="w-full py-3 bg-red-50 hover:bg-red-100 text-red-600 font-black rounded-xl text-[10px] uppercase tracking-widest transition-colors mt-2"
+                        >
+                            Novo Projeto
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Area -->
+        <footer class="py-6 text-center shrink-0">
+            <div class="flex justify-center gap-6 text-slate-500 mb-4">
+                <i data-lucide="smartphone" class="w-4 h-4 opacity-70 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="layers" class="w-4 h-4 opacity-70 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="layout" class="w-4 h-4 opacity-70 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="heart" class="w-4 h-4 opacity-70 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="palette" class="w-4 h-4 opacity-70 hover:text-pink-500 transition-colors"></i>
+            </div>
+            <p class="text-[8px] font-black uppercase tracking-[1em] text-slate-400 leading-none mb-2">Banner Pro Studio</p>
+            <div class="flex items-center justify-center gap-1 opacity-20">
+                <div class="h-px w-8 bg-slate-400"></div>
+                <div class="w-1 h-1 rounded-full bg-slate-400"></div>
+                <div class="h-px w-8 bg-slate-400"></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Application Script & Logic -->
+    <script>
+        // Prompt Template base string
+        const TEMPLATE_BASE = `Crie uma imagem promocional profissional para redes sociais ({formato}), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"{textoPrincipal}"
+"{produto}"
+"{oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÕES E TEXTO EXTRA:
+{textoExtra}
+
+🔹 ESTILO ADICIONAL: Alta qualidade, cores vibrantes, visual de impacto.`;
+
+        // App States in memory
+        let currentStep = 3;
+        let capturedPhotoUrl = null;
+
+        // On document load initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load Lucide icons
+            lucide.createIcons();
+            
+            // Auto uppercase for Texto Principal
+            const inputTextoPrincipal = document.getElementById('input-texto-principal');
+            if (inputTextoPrincipal) {
+                inputTextoPrincipal.addEventListener('input', function() {
+                    this.value = this.value.toUpperCase();
+                });
+            }
+        });
+
+        // Step Navigation control
+        function goToStep(step) {
+            currentStep = step;
+            
+            if (step === 3) {
+                document.getElementById('step-3').classList.remove('hidden');
+                document.getElementById('step-4').classList.add('hidden');
+            } else if (step === 4) {
+                document.getElementById('step-3').classList.add('hidden');
+                document.getElementById('step-4').classList.remove('hidden');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Clear entire state
+        function limparForm() {
+            document.getElementById('input-texto-principal').value = '';
+            document.getElementById('input-tipo').value = '';
+            document.getElementById('input-produto').value = '';
+            document.getElementById('input-oferta').value = '';
+            document.getElementById('input-whatsapp').value = '';
+            document.getElementById('input-instagram').value = '';
+            document.getElementById('input-formato').value = '9:16 (Stories)';
+            document.getElementById('input-extra').value = '';
+            document.getElementById('prompt-result').value = '';
+            
+            goToStep(3);
+        }
+
+        // Final Prompt generator compiler
+        function gerarPrompt() {
+            const tipo = document.getElementById('input-tipo').value || 'Estabelecimento';
+            const produto = document.getElementById('input-produto').value || 'Produto';
+            const oferta = document.getElementById('input-oferta').value || 'Oferta';
+            const whatsapp = document.getElementById('input-whatsapp').value || 'N/A';
+            const instagram = document.getElementById('input-instagram').value || 'N/A';
+            const formato = document.getElementById('input-formato').value;
+            const extraText = document.getElementById('input-extra').value;
+            const textoPrincipal = document.getElementById('input-texto-principal').value || 'PROMOÇÃO ESPECIAL';
+            
+            const extra = extraText ? `🔹 SUGESTÃO / TEXTO EXTRA:\n${extraText}` : 'N/A';
+            
+            let finalPrompt = TEMPLATE_BASE
+                .replace(/{tipo}/g, tipo)
+                .replace(/{produto}/g, produto)
+                .replace(/{oferta}/g, oferta)
+                .replace(/{whatsapp}/g, whatsapp)
+                .replace(/{instagram}/g, instagram)
+                .replace(/{formato}/g, formato)
+                .replace(/{textoPrincipal}/g, textoPrincipal)
+                .replace(/{textoExtra}/g, extra);
+            
+            document.getElementById('prompt-result').value = finalPrompt;
+            goToStep(4);
+        }
+
+        // Copy to system clipboard action
+        function copiarParaClipped() {
+            const promptValue = document.getElementById('prompt-result').value;
+            navigator.clipboard.writeText(promptValue).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const btnText = document.getElementById('copy-btn-text');
+                
+                btn.className = "w-full py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-[12px] uppercase tracking-tighter transition-all shadow-xl shadow-emerald-500/10 bg-emerald-600 text-white";
+                btnText.textContent = "Prompt Copiado!";
+                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-white"></i> Prompt Copiado!`;
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    btn.className = "w-full py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-[12px] uppercase tracking-tighter transition-all shadow-xl shadow-black/5 bg-slate-900 hover:bg-slate-850 text-white cursor-pointer";
+                    btnText.textContent = "Copiar para a IA";
+                    btn.innerHTML = `<i data-lucide="copy" class="w-5 h-5 text-pink-500"></i> Copiar para a IA`;
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        // Direct redirection to Google Flow Beta
+        function handleOpenFlowApp() {
+            const isAndroid = typeof navigator !== 'undefined' && navigator.userAgent.toLowerCase().includes('android');
+
+            if (!isAndroid) {
+                window.open('https://labs.google/fx/tools/flow', '_blank');
+                return;
+            }
+
+            // Safe Android redirection that does not crash or reload the current webpage/iframe
+            try {
+                const fallbackUrl = encodeURIComponent('https://play.google.com/store/apps/details?id=com.google.android.apps.labs.whisk');
+                const intentUrl = `intent://#Intent;package=com.google.android.apps.labs.whisk;S.browser_fallback_url=${fallbackUrl};end;`;
+                window.open(intentUrl, '_blank');
+            } catch (e) {
+                window.open('https://play.google.com/store/apps/details?id=com.google.android.apps.labs.whisk', '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
